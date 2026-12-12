@@ -1,0 +1,21 @@
+(b1) constant adverse costs : n=3, labels per player [21, 21, 21], serialized batches per player [17, 17, 17]
+      -> high labels per player [3, 3, 3] (+1 low each); strict; least equilibrium = target exactly
+(b1) constant adverse costs : n=4, labels per player [21, 21, 21, 21], serialized batches per player [20, 20, 20, 20]
+      -> high labels per player [3, 3, 3, 3] (+1 low each); strict; least equilibrium = target exactly
+(b1) constant adverse costs : n=5, labels per player [21, 21, 21, 21, 21], serialized batches per player [13, 13, 12, 12, 12]
+      -> high labels per player [3, 3, 3, 3, 3] (+1 low each); strict; least equilibrium = target exactly
+(b1) constant adverse costs : n=6, labels per player [21, 21, 21, 21, 21, 21], serialized batches per player [14, 14, 14, 14, 14, 14]
+      -> high labels per player [3, 3, 3, 3, 3, 3] (+1 low each); strict; least equilibrium = target exactly
+(b2) constant favorable gains: n=3, labels per player [21, 21, 21], serialized batches per player [7, 7, 7]
+      -> high labels per player [3, 3, 3] (+1 low each); strict; least equilibrium = target exactly
+(b2) constant favorable gains: n=4, labels per player [21, 21, 21, 21], serialized batches per player [9, 9, 9, 9]
+      -> high labels per player [3, 3, 3, 3] (+1 low each); strict; least equilibrium = target exactly
+(b2) constant favorable gains: n=5, labels per player [21, 21, 21, 21, 21], serialized batches per player [4, 5, 5, 5, 5]
+      -> high labels per player [3, 3, 3, 3, 3] (+1 low each); strict; least equilibrium = target exactly
+(b2) constant favorable gains: n=6, labels per player [21, 21, 21, 21, 21, 21], serialized batches per player [5, 6, 7, 7, 5, 5]
+      -> high labels per player [3, 3, 3, 3, 3, 3] (+1 low each); strict; least equilibrium = target exactly
+(a) acyclic chain           : n=3, labels per player [13, 13, 13], serialized batches per player [1, 2, 2]
+      -> high labels per player [1, 1, 1] (+1 low each); strict; least equilibrium = target exactly
+(a) acyclic chain           : n=5, labels per player [13, 13, 13, 13, 13], serialized batches per player [1, 1, 1, 1, 1]
+      -> high labels per player [1, 1, 1, 1, 1] (+1 low each); strict; least equilibrium = target exactly
+PASS: one-sided rings compacted to at most three high labels per player, acyclic chains to one

@@ -1,0 +1,25 @@
+game 1 (no sign change)
+   target (x1, x2; y1, y2) = 0.523000, 0.340000, 0.155986, 0.171529
+   long experiment: labels per player [38, 24] ; serialized least-equilibrium chart: 45 strict batches
+   eta = 5371/40000000 ; cut point: none
+   prefix: 5 one-mode intervals, moment residual 2.2e-16
+   compact chart: labels per player [3, 4] (at most 12 by Theorem 4 part 1); every high label strictly profitable; least equilibrium from all-low = target exactly (4 stages)
+game 2 (B-state cost of player 1 changes sign)
+   target (x1, x2; y1, y2) = 1.000000, 0.392000, 1.000000, 0.153849
+   long experiment: labels per player [35, 27] ; serialized least-equilibrium chart: 4 strict batches
+   eta = 2970913/100000000 ; cut point: hardened cost of player 1 reaches eta/2
+   prefix: 5 one-mode intervals, moment residual 4.4e-16
+   compact chart: labels per player [3, 5] (at most 12 by Theorem 4 part 1); every high label strictly profitable; least equilibrium from all-low = target exactly (4 stages)
+game 3 (zero slopes Bs[0] = 0, Ds[1] = 0)
+   target (x1, x2; y1, y2) = 0.370000, 0.369000, 0.126795, 0.125260
+   long experiment: labels per player [24, 28] ; serialized least-equilibrium chart: 21 strict batches
+   eta = 67311/1000000000 ; cut point: none
+   prefix: 4 one-mode intervals, moment residual 4.3e-16
+   compact chart: labels per player [3, 3] (at most 12 by Theorem 4 part 1); every high label strictly profitable; least equilibrium from all-low = target exactly (4 stages)
+game 4 (B favorable to player 1 from the start)
+   target (x1, x2; y1, y2) = 1.000000, 0.294000, 1.000000, 0.029088
+   long experiment: labels per player [23, 19] ; serialized least-equilibrium chart: 2 strict batches
+   eta = 3/40 ; cut point: hardened cost of player 1 reaches eta/2
+   prefix: 0 one-mode intervals, moment residual 0.0e+00
+   compact chart: labels per player [1, 2] (at most 12 by Theorem 4 part 1); every high label strictly profitable; least equilibrium from all-low = target exactly (3 stages)
+PASS: four rational two-state games compiled to at most 12 labels per player, checked exactly

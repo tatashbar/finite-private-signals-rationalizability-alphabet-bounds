@@ -1,0 +1,11 @@
+target y1, y2 = 2173/317500 253/140000 ; caps (s/4, s/32); reference chart ends at (s/2, 17s/2)
+full-cap gap exactly zero; identities for the tangent gap T and for D hold exactly at 300 rational points
+constants: c_D >= 0.0756, c_T >= 0.0552, kappa = 3/4160, q~ <= 47104
+finite designs (N cells): N, labels of player 1, labels of player 2, stages, TV error, TV*N^2
+     3    6    5     9  2.4752e-03  0.0223
+     6    9    8    15  1.2048e-03  0.0434
+    12   15   14    27  4.3674e-04  0.0629
+    24   27   26    51  1.2735e-04  0.0734
+    48   51   50    99  3.3428e-05  0.0770
+    96   99   98   195  8.4683e-06  0.0780
+PASS: every high label adopts, no low label adopts, x1 = x2 = 1 and full adoption in G, exactly

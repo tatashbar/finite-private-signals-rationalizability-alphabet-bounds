@@ -1,0 +1,22 @@
+A  mirror schedules L=2..10: set-valued ICR and least equilibrium give the target;
+   (L, labels per player, ICR stages to fixed point, labels adopting before their planned date):
+   (2, 5, 4, [3])
+   (3, 6, 4, [3, 4])
+   (4, 7, 5, [3, 4, 5])
+   (5, 8, 6, [4, 5, 6])
+   (6, 9, 7, [5, 6, 7])
+   (7, 10, 8, [6, 7, 8])
+   (8, 11, 9, [8, 9])
+   (9, 12, 10, [9, 10])
+   (10, 13, 11, [10, 11])
+B  three-state targets y1, y2 = 2173/317500 253/140000 ; full-cap gap exactly zero
+   Strang cells N, max error, error*N^2:
+      1  4.842e+00  4.8423
+      2  2.980e+00  11.9182
+      4  1.173e+00  18.7689
+      8  3.424e-01  21.9167
+     16  8.936e-02  22.8757
+     32  2.259e-02  23.1287
+     64  5.662e-03  23.1928
+    128  1.417e-03  23.2089
+C  IPCR: N = 3/2 ; equal bins give 1/(18K^2) and are grid-optimal for K=2,3

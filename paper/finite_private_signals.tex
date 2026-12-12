@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+% finite_private_signals.tex -- "Finite Recoding of Private Signals: Exact Rationalizability and Uniform Alphabet Bounds".
+% pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Finite Recoding of Private Signals: Exact Rationalizability and Uniform Alphabet Bounds},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\TV}{TV}
+
+\title{Finite Recoding of Private Signals\\[0.6ex] \large Exact Rationalizability and Uniform Alphabet Bounds}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 12 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Every standard Borel information structure in a game with finitely many players, finite action sets and integrable payoffs admits a finite local recoding that preserves exactly each type's terminal set of interim correlated rationalizable actions, for the same draws of the state and of the original types. This is the exact version, for terminal sets, of the countable exact representations and finite approximations of Gossner and Veiel. In supermodular games the same recoding can preserve both extremal equilibria; like every recoding that uses each player's own type alone, it keeps any conditional product representation. This text studies exact terminal rationalizability under recoding and uniform bounds on private alphabets, mainly for conditionally independent signals; our earlier text \emph{When Do Finitely Many Private Messages Suffice?} studies exact implementation and bounded approximation with unrestricted correlated messages. Finiteness does not give a uniform alphabet bound. A fixed game with exact targets that need unboundedly many correlated messages is already known from that earlier text, and its targets are also terminal rationalizability targets; here one fixed rational game has exact terminal-set targets, each with a conditionally independent implementation, whose least alphabet grows linearly in the index, even when unrestricted correlation and free public disclosure are allowed. A four-state supermodular example shows that finite local recoding fails for interim partially correlated rationalizability, already under conditionally independent signals. For independent binary coordination with two players and a state that both strictly favor, 12 labels per player suffice when there are two states. With three states one fixed game needs order \(\epsilon^{-1/2}\) labels per player to come within \(\epsilon\) of a target. That game consists of a supercritical opposite-role pair of the class studied in our earlier text \emph{When Independent Signals Cannot Reach the Limit}, where the same rate is proved for two-state games of that class, together with a common favorable state; what is new is that the rate survives that state. On directed predecessor rings with a common favorable and a common adverse state, three high labels per player suffice for any number of players when either all favorable gains or all adverse costs do not depend on the predecessor; for general rings we state a uniform bound that depends on the number of players as a claim and give only a sketch of an argument.
+\end{abstract}
+
+\noindent\textbf{Keywords:} information design; interim correlated rationalizability; finite type spaces; conditionally independent signals; supermodular games; alphabet size.
+
+\noindent\textbf{JEL codes:} C72, D82, D83.
+
+\section{Introduction}\label{sec:intro}
+A designer may give each player an elaborate private signal, even when the only object of interest is which actions can still be rationalized after iterated reasoning. Can the designer simplify those signals without changing the answer? There are two distinct questions. For a fixed experiment, can one replace its signals by a finite alphabet while preserving a target exactly? Across all attainable targets of a fixed game, can one choose the size of that alphabet in advance?
+
+We first answer the exact replacement question. For interim correlated rationalizability (ICR) and standard Borel experiments with integrable payoffs, the answer is yes. A local recoding preserves the terminal surviving sets for the same draws of nature and original types, rather than just reproducing their unconditional marginals. It may use fewer labels, change higher-order beliefs, and accelerate eliminations. Like any recoding that uses each player's own type alone, it does not create any new dependence between private signals conditional on a given hidden scenario. In supermodular games, one recoding can also preserve the least and greatest Bayesian equilibria jointly. The proof groups types by what they eventually do, then uses a finite set of types whose eliminations are early enough to replace the tail of the original experiment.
+
+The stronger uniform claim fails even for exact terminal targets of a fixed binary coordination game. Approaching the edge of its attainable target set progressively reduces the favorable mass available to fund the first steps of adoption. With any fixed number of labels, subsequent activation can amplify that mass only by a bounded factor. Separately, exact local recoding itself fails if one restricts conjectures to depend on rivals' types and not additionally on the payoff state. In our example the middle action survives only if a conjecture can place a different cutoff in a rival's private signal for each own type. Finite recoding cannot preserve those cutoffs.
+
+The last two parts return to independent signals and ask when a uniform alphabet can nevertheless be found. For two binary players with one common strictly favorable state, we prove a uniform bound in two states, even when adoption incentives in the other state change sign. Three states suffice for a fixed game with a sharp square-root divergence in the alphabet needed near a target. On directed predecessor rings we prove a uniform bound of three high labels per player, for any number of players, when either the favorable gains or the adverse costs do not depend on the predecessor. For rings in which both depend on it we state a bound that depends on the number of players as a claim (Claim~\ref{cl:ring}) and give only a sketch of an argument.
+
+\paragraph{What is from earlier work and what is new.}
+Two results overlap with our earlier public texts, and we state the overlaps first. (i) That one fixed game has exact targets whose implementations need arbitrarily many labels is already in \cite[Proposition ``Exact targets that need exponentially many labels'']{AtFinite}: a fixed rational two-player three-state game has exact targets of bit length \(O(B)\) whose implementations need about \(2^B\) labels under arbitrary correlated private signals; the low labels there have strictly negative gain against every rival action, so those targets are also singleton terminal ICR sets. What Section~\ref{sec:nonuniform} adds is narrower: its targets are conditionally independent laws with product implementations; the requirement in its family is of exact order \(L\), linear in the index and so logarithmic in the smallest positive target probability, which is of order \((4/9)^L\), whereas in \cite{AtFinite} it is inverse in the smallest target probability \(2^{-B}\); and its lower bound applies to a cap on the private alphabet of each branch under free public disclosure. (ii) The three-state game of Section~\ref{sec:states} consists of a supercritical opposite-role pair of the class studied in \cite{AtIndep} together with a common favorable state, and its \(\epsilon^{-1/2}\) rate is proved with the same variables, the same variance bound on pure blocks and the same symmetric splitting as the two-state rate of \cite{AtIndep}. What is new there is that the rate survives the addition of a common strictly favorable state that supplies reserves (the banking argument of Section~\ref{sec:states-lower}), while with two states and a common favorable state 12 labels per player suffice (Theorem~\ref{thm:states}, part~1). Other ingredients are standard and are credited where they are used: the strict deletion certificates are an interim form of Pearce's lemma \cite{Pearce}, the extremal iterations follow Van Zandt and Vives \cite{VZV}, the activation ranks are of the kind used by Morris, Oyama and Takahashi \cite{MOT} and by Halac, Lipnowski and Rappoport \cite{HLR}, and the reduction of rank laws by Carath\'eodory's theorem in Section~\ref{sec:rings} is the one of the cost-representation lemma of our companion text \cite[Section~2]{AtLimits}. New here are Theorem~\ref{thm:recode} (exact finite recoding of terminal ICR sets under the coupling, with joint preservation of the extremal equilibria), Theorem~\ref{thm:partial} (the obstruction for partially correlated rationalizability, with the exact constant \(1/(18K^2)\)), part~1 of Theorem~\ref{thm:states}, the three-state extension in its part~2, and Theorem~\ref{thm:ring} on rings with one-sided effects. Claim~\ref{cl:ring} is not proved.
+
+\paragraph{Related work.}
+Dekel, Fudenberg, and Morris \cite{DFM} introduce ICR to separate types' belief hierarchies from extra restrictions on conjectures. In two-player games, Ely and Peski \cite{EP} study the more restrictive conjectures underlying the interim rationalizability comparison here. Gossner and Veiel \cite{GV} give direct representations of whole ICR hierarchies: exact representations are countable, and finite type spaces approximate terminal ICR outcome distributions in total variation (their Theorems~6.1 and~6.2), while for hierarchies countability cannot in general be replaced by finiteness. Theorem~\ref{thm:recode} shows that for the terminal sets alone, finitely many labels suffice exactly, and even pointwise under the natural coupling; it preserves terminal sets, not the object they preserve at every level. Their electronic-mail example also explains why simply announcing the terminal sets is not a valid replacement in general; our pooled labels contain selected elimination dates and incentive certificates. The preservation of conditional product structure is automatic for any recoding that uses each player's own type alone, the representations of \cite{GV} included, so it does not distinguish the two results.
+
+Morris, Oyama, and Takahashi \cite{MOT} characterize smallest-equilibrium implementation through sequential obedience. They leave open the smallest number of types needed for a given outcome \cite[Section~6.5]{MOT}, and their Supplemental Proposition~B.5 shows that a fixed bound on the number of types trivializes implementation as the probability of the dominance state vanishes; Theorem~\ref{thm:nonuniform} instead fixes the prior and varies the target. We use the same distinction between sustained adoption and a least-equilibrium path to it, but allow several action levels for the recoding and explicitly study uniform alphabet bounds. Mathevet, Perego and Taneva \cite{MPT} study information design under adversarial selection, with small optimal alphabets in a two-player two-state example. The deletion certificates of Section~\ref{sec:recode} are an interim form of Pearce's lemma \cite{Pearce}, and the extremal iterations follow Van Zandt and Vives \cite{VZV}. Interim partially correlated rationalizability is defined by Tang \cite{Tang}, who shows that it is determined by hierarchies of beliefs over conditional beliefs; with two players it coincides with the interim rationalizability of Ely and Peski \cite{EP}.
+
+Our earlier texts count private messages when arbitrary joint signals are allowed: an \(O(1/\epsilon)\) bound with a dominance state and logarithmic regimes \cite{AtRate,AtCapacity}, and exact targets in a fixed game that need exponentially many labels in their bit length \cite{AtFinite}. With conditionally independent signals and opposite favorable states, \cite{AtIndep} shows the \(\epsilon^{-1/2}\) rate and non-closedness with two states. Section~\ref{sec:nonuniform} differs from \cite{AtFinite} in having product targets and a logarithmic rather than inverse growth in the smallest target probability; Section~\ref{sec:states} adds a common strictly favorable state to the setting of \cite{AtIndep}. The companion text \cite{AtLimits} studies exact full adoption under conditionally independent messages with constant favorable gains and pure adverse costs. Its cost-representation lemma reduces rank laws by Carath\'eodory's theorem to \(n+1\) atoms per player and adverse state, the step we use in Theorem~\ref{thm:ring} for fractional targets on rings, where a player's ranks enter only two credits; its theorem on the directed network boundary compares independent with correlated feasibility of full adoption when adverse costs fall with pairwise discounts (with one adverse state they agree for every prior exactly when every strongly connected component of the influence graph is balanced, which a one-way directed cycle is not), while Theorem~\ref{thm:ring} bounds alphabets within independent feasibility (Claim~\ref{cl:ring}, not proved here, would extend this to general rings). Its multilevel family with three or more distinct tier offsets needs order \(1/\epsilon\) observed labels as an incentive bonus \(\epsilon\) vanishes, a family in which the game varies, while Theorem~\ref{thm:nonuniform} fixes the game and varies the target. The present bounds concern observed private labels, not the number of hidden components \cite{AtSeed}.
+
+\section{Exact recoding of terminal rationalizability}
+\label{sec:recode}
+There are finitely many players and finite action sets \(A_i\). The payoff state \(\theta\) and the private types \(t_i\) are standard Borel; the joint law is a common prior. Payoffs depend on actions and \(\theta\), and are dominated in absolute value by one integrable state envelope. A local recoding draws each new label from a kernel of \(t_i\) alone, using independent coins. In particular, if \(t_1,\ldots,t_n\) are independent conditional on \((\theta,z)\) for a hidden scenario \(z\), so are the new labels under the same conditional representation. All claims are up to null types.
+
+For ICR, a conjecture at \(t_i\) may choose any distribution on rivals' actions as a function of \((\theta,t_{-i})\), constrained to their currently surviving sets. Denote the largest surviving-set iteration by \(S^0_i=A_i\), \(S_i^{m+1}=B_i(S^m)\), where \(B_i\) returns all actions optimal under some such conjecture. Its limit is \(F_i(t_i)\).
+
+\begin{theorem}
+\label{thm:recode}
+Every such experiment has a finite local recoding which, under the natural coupling of old and new types, preserves \(F_i\) for every player almost surely. Like every local recoding, it preserves every given statewise conditional product representation. If actions are finite lattices and payoffs are supermodular in own actions with increasing differences in own and rival actions, the same recoding can jointly preserve both extremal Bayesian action profiles.
+\end{theorem}
+
+\subsection{Strict deletion certificates}
+For an own action \(a\), a mixed comparator \(\alpha\in\Delta(A_i)\), and current rival sets \(S\), put
+\begin{equation}
+ M_i(a,\alpha;S\mid t_i)=
+ \mathbb E\!\left[
+ \min_{b_{-i}\in\prod_{j\ne i} S_j(t_j)}
+ \{u_i(\alpha,b_{-i},\theta)-u_i(a,b_{-i},\theta)\}\ \middle|\ t_i
+ \right].
+\label{eq:deletion}
+\end{equation}
+Action \(a\) is deleted at the next step precisely when \eqref{eq:deletion} is strictly positive for some rational \(\alpha\). This is an interim, measurable form of Pearce's lemma \cite{Pearce}. To see it, for fixed \(t_i\) consider the set of vectors of expected payoff differences for all pure comparators, as the conjecture ranges over supported kernels. It is convex and compact: action profiles are finite, the support restrictions give weak-* closed conditions on bounded kernels, and integration of payoffs against them is continuous by integrability. Best response requires intersection with the nonpositive orthant. If they are disjoint they strictly separate by a nonnegative vector, which may be normalized to a mixed comparator. Minimizing against all conjectures is the pointwise finite minimum in \eqref{eq:deletion}; a measurable minimizer may be chosen by a fixed order. Continuity in \(\alpha\) allows a rational witness. Conversely, a positive witness excludes every supported conjecture.
+
+The iterations are measurable by the countable rational tests. Sets are decreasing and nonempty. Each type's finite set eventually stabilizes, although the last elimination date need not be uniformly bounded. The limit is reached after \(\omega\) steps, even for uncountable type spaces, and is a fixed point: a strict deletion witness at the limit would have the same sign at a sufficiently late finite step, by conditional dominated convergence. In particular, survival at the terminal sets is equivalent to all the rational witness inequalities being weakly nonpositive.
+
+\subsection{A finite set of early deletion schedules}
+For each player, group types by their terminal set. Within one group, record the deletion dates of all actions outside that set as a vector in \(\mathbb{N}^d\). Ignore null vector classes. Every realized vector is weakly above some minimal realized vector in the coordinate order, and there are finitely many minimal ones by Dickson's lemma. Indeed, every infinite sequence in \(\mathbb N^d\) has two entries in chronological order with the first coordinatewise weakly below the second, by successively taking infinite nondecreasing subsequences in each coordinate. This forbids an infinite antichain; descending from any vector takes finitely many steps.
+
+For each fixed minimal vector choose a positive-mass group of \emph{donor} types in that vector class sharing the same rational witnesses at all its deletion dates. Such a group exists because there are only countably many tuples of witnesses. Choose these groups before truncating the experiment. Partition types by both their deletion vectors and selected witness tuples. Retain finitely many ordinary classes covering all but a mass that can be made arbitrarily small. Include every donor class. Give each retained class one ordinary label; send a fixed half of each donor group, selected by a local coin, to a separate label. Every omitted type is reassigned to one of these donor labels with the same terminal set and a weakly earlier deletion vector. Labels with no deletions need no positive certificate and may be pooled by their terminal set alone.
+
+Under the original draw, the planned new rival sets are contained in the old rival sets at every date. Thus the pointwise minimum in \eqref{eq:deletion} only increases under the new plan. Ordinary retained types using a common witness have a strictly positive signed average for every planned deletion; the coin used to split donors leaves these comparisons unchanged. The donated mass gives each donor label a strictly positive integrated margin in every one of its finitely many rows. The possibly negative contribution of the omitted mass tends to zero, since its integral against the payoff envelope tends to zero. A finite truncation suffices to keep all these donor margins positive. Omitted types may have early deletion dates but rare witness codes. Their reassignment is safe for the same reason.
+
+At the planned terminal sets, every rational witness for deleting a surviving action is weakly nonpositive after recoding. Own terminal membership is common within each label, the realized rival terminal sets are unchanged, and the conditional inequalities before pooling average to the new inequalities. This makes the prescribed terminal sets self-supporting and keeps them in every actual iteration. Conversely, by induction actual sets are contained in the planned sets: every planned deletion has its strict witness, and a strictly positive minimum remains positive against still smaller rival sets. At the last planned date the two sets coincide. The state and realized tuple of terminal sets therefore agree under the local coupling, proving the first part of Theorem~\ref{thm:recode}.
+
+\subsection{Preserving both extremal equilibria}
+Start the least-best-response iteration from the bottom action profile and the greatest-best-response iteration from the top. Monotone iteration converges to the corresponding fixed points, as in Van Zandt and Vives \cite{VZV}. For a finite lattice, a useful strict comparison deals with incomparable actions. If \(a\) is the least best response and \(b\not\ge a\), then \(a\wedge b<a\) is strictly worse than \(a\). Supermodularity gives
+\[
+ u_i(a\vee b)-u_i(b)\ \ge\ u_i(a)-u_i(a\wedge b)>0
+\]
+in interim expectation. The compared actions \(a\vee b\) and \(b\) are ordered, so the strict comparison remains valid when rivals' actions rise. The greatest-best-response comparison uses \(u_i(a\wedge b)>u_i(b)\) for \(b\not\le a\), and remains valid when rivals' actions fall. These comparisons also give the fixed-point limit assertion: a new strict comparison at the limit would already hold at a finite date.
+
+Group types by both terminal actions as well as terminal ICR set. Extend the deletion vector by the times \(\tau_c=\min\{m:\sigma^m_i(t_i)\ge c\}\) for every lattice element \(c\le\underline a_i(t_i)\) on the increasing path, and \(\tau'_c=\min\{m:\bar\sigma^m_i(t_i)\le c\}\) for every \(c\ge\bar a_i(t_i)\) on the decreasing path. All these times are finite, and the paths are recovered as \(\sigma^m_i=\sup\{c:\tau_c\le m\}\) and \(\bar\sigma^m_i=\inf\{c:\tau'_c\le m\}\). Coordinatewise earlier hits mean pointwise higher upward plans and pointwise lower downward plans. Apply the same minimal-vector construction to the combined vectors. The strict comparisons just derived, averaged within each label, protect its two prescribed paths from the relevant extremum. Each planned terminal action profile remains a fixed point because its joint state/action profile is unchanged under the coupling and all old types in each new label chose the same terminal action. The upward induction and this fixed-point upper bound identify the least equilibrium; the downward induction gives the greatest. This proves the theorem, including joint preservation. In particular if the original extrema agreed, the recoded experiment still selects that unique pure equilibrium and no other mixed equilibrium can leave those coincident bounds.
+
+\paragraph{Scope.}
+The theorem preserves terminal sets and not the number of elimination steps. Positive-mass types can require arbitrarily many elimination steps in an infinite experiment, as the electronic-mail example in \cite{GV} illustrates. With finite payoff-state and action spaces and freely chosen public disclosures, one can also make the public alphabet finite while preserving the joint law of the state and the terminal profile (though not its coupling with the original types): by Carath\'eodory's theorem, choose finitely many original branches whose finite-dimensional state/target vectors reproduce their barycenter, then recode each branch privately. We do not use this remark below. An exogenously fixed infinite public signal need not admit a uniform bound on the private alphabets across its branches.
+
+\section{One fixed game has no uniform alphabet bound}
+\label{sec:nonuniform}
+Theorem~\ref{thm:recode} does not bound the size of the finite alphabets as the target changes. The next example keeps payoffs and priors fixed, and does not depend on either player's being required to use independent signals in the lower bound.
+
+\paragraph{Relation to earlier work.}
+The qualitative content of Theorem~\ref{thm:nonuniform} is not new. Our earlier text \cite[Proposition ``Exact targets that need exponentially many labels'']{AtFinite} gives a fixed rational two-player three-state game and exact targets \(\nu_B\) of bit length \(O(B)\) such that every finite scheme with arbitrary correlated private signals that implements \(\nu_B\) in the least equilibrium gives some player more than \(2^{B-3}+7/4\) labels; the low labels there have strictly negative gain against every rival action, so these targets are also singleton terminal ICR sets. What Theorem~\ref{thm:nonuniform} adds is narrower: its targets are conditionally independent laws with product implementations; the required number of labels is of exact order \(L\), linear in the index and so logarithmic in the smallest positive target probability, which is of order \((4/9)^L\), whereas in \cite{AtFinite} it is inverse in the smallest target probability \(2^{-B}\); and the lower bound is stated for a cap on the private alphabet of each branch under free public disclosure.
+
+\begin{theorem}
+\label{thm:nonuniform}
+One rational binary two-player game with fixed rational prior has an explicit sequence of exact terminal ICR laws indexed by \(L\) whose minimum largest private alphabet is \(\Theta(L)\). Each law has a conditionally independent implementation. The lower bound allows unrestricted private correlation and even free public disclosure, counting the uniform private alphabet cap over public branches.
+\end{theorem}
+
+\begin{proof}
+Let the actions be 0 and 1. The following table gives the gain from action 1, with each pair corresponding to rival action 0 and 1.
+\[
+\begin{array}{ccll}
+\toprule
+ \text{State}&\text{Prior}& A & B\\
+\midrule
+ X&1/5&(-1,0)&(0,2)\\
+ Y&1/5&(0,2)&(-1,0)\\
+ G&1/5&(1,1)&(1,1)\\
+ D&1/5&(-2,-2)&(-2,-2)\\
+ Z_A&1/10&(-1/2,-1/2)&(-1,-1)\\
+ Z_B&1/10&(-1,-1)&(-1/2,-1/2)\\
+\bottomrule
+\end{array}
+\]
+For \(L\ge2\), set \(e=(2/3)^L\), \(\eta=2e\), and \(d=(3/4)^L\). The target ICR sets are singletons. Both players adopt in \(X,Y\), neither in \(D\). In \(G\) adopters are independent with probability \(\eta\) each; in \(Z_i\) only \(i\) adopts with probability \(d\), with no other adoption.
+
+For the construction use dates \(0,1,\ldots,L,L+1\) and a low label. In \(X\), call \(A\) the leader and \(B\) the follower; reverse in \(Y\). Draw ranks independently. The leader's cumulative mass by date \(l\le L\) is \(F_l=(2/3)^{L-l}\); the follower's remaining mass is \(T_l=(3/4)^l\). The follower has no mass at 0 and releases all \(T_L=d\) at \(L+1\). In \(Z_i\) give \(i\) the closing rank with probability \(d\); all other ranks in \(Z_i,D\) are low. A player's first high label requires \(e/5\) funding, and each intermediate date's bill is zero, since
+\[
+ -T_{l-1}(F_l-F_{l-1})+2F_{l-1}(T_{l-1}-T_l)=0.
+\]
+Closing credit \(2d/5\) exceeds the \(Z_i\) bill \(d/20\). In \(G\) give each player's date 0 mass \(e\), distribute another mass \(e\) over all high dates in strictly positive amounts, and give the rest to low. Use a product. Every planned high rank is strictly funded by its planned predecessors. Every low rank is strictly unprofitable even against all rivals adopting, because its \(G\) gain is at most \(1/5\) and its \(D\) loss is \(2/5\). Consequently the prescribed singletons result under ICR: high actions survive against high planned types, and the low alternative of the high label with date \(l\) is eliminated no later than step \(l+1\), sometimes earlier. There are \(L+3\) labels per player.
+
+Now take any implementation of this exact law. The least equilibrium has the prescribed actions, since equilibrium actions survive ICR. With private alphabet cap \(M\) in each public branch, serialize its first strict activations in at most \(2M\) nonidle stages; serialization only helps. In a given branch let \(B_t\) be the cumulative mass of unfavorable leader-first events in \(X,Y\) whose leader has acted by stage \(t\), plus the mass of designated \(Z_i\) adoption events whose adopter has acted by then. Normalize all masses within the branch. These events contribute costs at least \(B_t/2\). Positive adverse receipts up to \(t\) are at most \(2B_{t-1}\): they arise only from followers acting after an unfavorable leader-first event. Write \(H_G\) for the branch's total \(G\) adoption mass summed over the two players. Nonnegative cumulative activation bills give \(B_t\le 4B_{t-1}+2H_G\), \(B_0=0\). Padding all branches to \(2M\) if necessary and averaging yields
+\[
+ d/5\ \le\ \mathbb{E} B_{2M}\ \le\
+ 2\,\mathbb{E}H_G\sum_{t=0}^{2M-1}4^t,\qquad
+ \mathbb{E}H_G=2\eta/5.
+\]
+No independence was needed. The target excludes unwanted terminal actions almost surely in every branch of positive probability, so it gives the stated end and receipt masses even under disclosure. Since \(\sum_{t<2M}4^t<16^M/3\) and \(d/\eta=(9/8)^L/2\), this gives \(16^M\ge (3/8)(9/8)^L\), that is, \(M\ge \bigl(L\log(9/8)+\log(3/8)\bigr)/\log 16\), so \(M=\Omega(L)\).
+\end{proof}
+
+\section{A boundary: restricting conjectures about the state}
+\label{sec:partial}
+With two players, consider interim \emph{partially} correlated rationalizability (IPCR): the conjectured rival action at an own type may depend on the rival's type but not additionally on the payoff state. The own type can choose a different conjecture. This restriction changes what a local recoding can preserve. With two players this is the interim independent rationalizability studied by Ely and Peski \cite{EP} and compared with ICR in \cite{DFM}; the name and the general definition are due to Tang \cite{Tang}.
+
+\begin{theorem}
+\label{thm:partial}
+There is a four-state, two-player supermodular game and a conditionally independent experiment in which the middle action of a three-action player survives IPCR at every type. After any finite local recoding of the rival, this action is deleted almost surely, even if the three-action player can also recode their own signal. With at most \(K\) rival labels the best possible average loss in the relevant payoff-difference bound is exactly \(1/(18K^2)\). This is an obstruction to local recoding, not to redesigning the experiment.
+\end{theorem}
+\begin{proof}
+Let the signals be \(x,y\in[0,1]\), with the first player \(A\) observing \(x\). Give the four states \(+,-,C_1,C_2\) raw \(x\)-densities
+\[
+ 1-x,\quad x,\quad c_1(x)=(1-x)(1-x^2),\quad
+ c_2(x)=x(1-x)^2 .
+\]
+Multiply them by the corresponding \(y\)-densities \(2y,\,2(1-y),\,1,\,1\) and normalize by \(N=3/2\). The prior is \((1/3,1/3,5/18,1/18)\); conditional on the state the signals are independent. The rival \(B\) is indifferent and chooses \(b\in\{0,1\}\). Let \(d_1=u_A(1)-u_A(0)\) and \(d_2=u_A(2)-u_A(1)\). In \(+\), take \(d_1=b,d_2=0\); in \(-\), take \(d_1=0,d_2=b\); in \(C_j\), take \(d_j=-1\) and the other difference zero. Payoff differences are increasing in the rival's action in every state.
+
+At type \(x\), the conjecture \(b=1_{\{y>x\}}\) makes both expected adjacent gains zero. Each extreme also survives under its constant rival action. Therefore the whole action set survives at every type. For action 1 to be a best response under some conjecture requires simultaneously \(\mathbb E d_1\ge0\) and \(\mathbb E d_2\le0\), hence a nonnegative expected \(d_1-d_2\). At \(x\), the maximal raw numerator of this difference is zero, because the signed coefficient of \(b\) equals \(2(y-x)\) and
+\[
+ \int_0^1 2(y-x)_+\,dy=(1-x)^2=c_1(x)-c_2(x).
+\]
+
+Let local kernels \(k_j(y)\), \(j=1,\ldots,K\), be the probabilities of the rival's new labels. Use the \emph{reference} uniform distribution of \(Y\), set \(w_j=\int k_j(y)\,dy\), and set \(m_j=\mathbb{E}(Y\mid j)\) for positive \(w_j\). The new maximal raw numerator equals
+\[
+ 2\sum_j w_j(m_j-x)_+-(1-x)^2.
+\]
+It is strictly negative almost everywhere by Jensen's inequality. Indeed each positive-mass label has an essential support interval with positive length, and Jensen is strict if \(x\) is interior to that interval. The finitely many closed intervals cover \([0,1]\): their mixture is uniform, and a nonempty relatively open gap would have positive mass. Only finitely many endpoints can fail the interior test. Local pooling by \(A\) cannot undo strictly negative bounds almost surely, since the maximal conjectural gain after pooling is no larger than the average of the separate maxima. Thus action 1 disappears at the first step.
+
+Averaging the loss over the original \(x\)-types cancels the conditional normalization. Using \(\int_0^1 2(y-x)_+\,dx=y^2\), the resulting average loss is \(\mathbb{E}\operatorname{Var}(Y\mid j)/N\) under the reference law. For \(K\) labels, squared reconstruction error is bounded below by choosing the nearest of the \(K\) label means. Nearest-mean cells are intervals; an interval of length \(\ell\) contributes at least \(\ell^3/12\). Jensen therefore gives at least \(1/(12K^2)\) before dividing by \(N\), attained by equal bins. Keeping \(A\)'s original signal attains this average bound, and additional own pooling cannot reduce it. The two extreme equilibrium profiles are already supported by constant rival actions, so the counterexample does not follow from failure to preserve extrema.
+\end{proof}
+
+\section{Independent coordination with a common favorable state: a state-count boundary}
+\label{sec:states}
+For the remainder players choose 0 or 1, there are finitely many payoff states with positive priors \(p_\theta\), and each player's gain from adoption, \(u_i(\theta,s_{-i})\), is nondecreasing in the other players' actions. The outcome of an experiment is the joint law of the state and the action profile in the least Bayesian equilibrium, obtained by iterating the smallest best response from all-low: a type adopts when its expected gain is strictly positive. An experiment is independent if the private labels are independent conditional on the state; its outcome then has a product law of actions in each state.
+
+\paragraph{Charts.}
+Take a finite independent experiment. A label of player \(i\) with conditional probabilities \(m=(m_\theta)_\theta\) has, up to the positive factor \(1/\Pr(\text{label})\), the expected gain
+\begin{equation}
+ \mathcal G_i(m;z)=\sum_\theta p_\theta\, m_\theta\, \mathbb E\, u_i(\theta,s_{-i}),
+ \label{eq:labelgain}
+\end{equation}
+where the other players act independently and adopt in state \(\theta\) with probabilities \(z=(z_{j\theta})\). It is linear in \(m\) and nondecreasing in \(z\). A \emph{chart} is a finite sequence of batches \((i_k,m^k)\), \(k=1,\ldots,K\), with \(m^k\in\mathbb R^\Theta_+\); its prefix before batch \(k\) is \(z^k_{j\theta}=\sum_{l<k,\,i_l=j}m^l_\theta\) and its terminal masses are \(\bar z_{i\theta}=\sum_{k:\,i_k=i}m^k_\theta\le1\). It is \emph{strict} (\emph{weak}) if \(\mathcal G_{i_k}(m^k;z^k)>0\) (\(\ge0\)) for every \(k\). It satisfies the \emph{low condition} if \(\mathcal G_i(\mathbf 1-\bar z_i;\bar z)\le0\) for every player \(i\).
+
+\begin{lemma}\label{lem:charts}
+\begin{enumerate}
+\item If a finite independent experiment has a least-equilibrium outcome with adoption probabilities \(\bar z\), then grouping, stage by stage of the iteration and player by player in a fixed order, the labels that first adopt at that stage gives a strict chart with terminal masses \(\bar z\) that satisfies the low condition.
+\item Conversely, if a strict chart with terminal masses \(\bar z\) satisfies the low condition, the experiment whose labels are its batches plus one low label per player carrying the residual masses \(\mathbf 1-\bar z_i\), drawn independently given the state, has least-equilibrium outcome with adoption probabilities \(\bar z\): exactly the batch labels adopt.
+\item If a conditionally independent standard Borel experiment implements an outcome in the least equilibrium, so does a finite independent experiment.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) A label that first adopts at stage \(m\) has a strictly positive gain against the stage-\((m-1)\) profile. If labels of several players first adopt at stage \(m\), place them in the fixed player order; a later player then faces weakly more adoption, and its gain does not fall since \eqref{eq:labelgain} is nondecreasing in \(z\). Labels of one player at one stage form one batch, whose gain is the sum of positive gains. A label that never adopts has gain at most zero against the terminal profile, because the limit of the iteration is an equilibrium; summing over these labels gives the low condition, since \eqref{eq:labelgain} is linear in \(m\).
+(2) By induction, batch \(k\) adopts by stage \(k\): when all earlier batches have adopted, the rivals' adoption is at least the prefix \(z^k\), so the gain is at least \(\mathcal G_{i_k}(m^k;z^k)>0\). As long as no low label has adopted, rival adoption is at most \(\bar z\), so the gain of a low label is at most \(\mathcal G_i(\mathbf 1-\bar z_i;\bar z)\le0\) and it does not adopt. The iteration therefore ends with exactly the batch labels adopting.
+(3) The game is supermodular with lattice action sets \(\{0,1\}\) and bounded payoffs. Theorem~\ref{thm:recode} gives a finite local recoding that preserves the least equilibrium under the coupling, hence the outcome, and, being local, keeps the labels independent conditional on the state.
+\end{proof}
+
+In the next two results the states are labelled and gains are written with the prior odds absorbed. With two players and two states \(G,B\), player \(i\)'s gain in \(G\) is \(A_i+B_is_j\) and in \(B\) it is \(-C_i+D_is_j\), with \(B_i,D_i\ge0\) and \(A_i>0\), \(A_i+B_i>0\) (both players strictly favor adoption in \(G\) at every rival action); \(C_i\) may have either sign. Writing \(x_j,y_j\) for the rival's adoption masses in \(G\) and \(B\), a batch of player \(i\) with masses \((\Delta x,\Delta y)\) has gain proportional to
+\begin{equation}
+ g_i(x_j)\,\Delta x-d_i(y_j)\,\Delta y,\qquad
+ g_i(x)=\tfrac{p_G}{p_B}(A_i+B_ix)>0,\quad d_i(y)=C_i-D_iy .
+ \label{eq:twostate}
+\end{equation}
+
+\begin{theorem}
+\label{thm:states}
+Consider two players with binary actions and increasing differences, and a state in which both strictly favor adoption at every rival action.
+\begin{enumerate}
+\item With two payoff states, every outcome implemented in the least equilibrium by a conditionally independent standard Borel experiment is implemented by a finite independent experiment with at most 12 labels per player, even if gains change sign in the other state.
+\item With three states, there is a fixed rational game with a rational target outcome, whose conditional action laws are products, with the following properties. The target is a limit of outcomes of finite independent experiments, and no conditionally independent standard Borel experiment implements it. There are constants \(c,C,\epsilon_0>0\), depending only on the game and the target, such that for every \(\epsilon\in(0,\epsilon_0]\) every finite independent experiment whose outcome is within \(\epsilon\) of the target (the maximum over states of the total variation distance between conditional action laws) gives \emph{each} player at least \(c\,\epsilon^{-1/2}\) labels, and some finite independent experiment within \(\epsilon\) of the target gives each player at most \(C\epsilon^{-1/2}\) labels.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Part~2 is close to our earlier text \cite{AtIndep}. Without a common strictly favorable state, two states already suffice for the \(\epsilon^{-1/2}\) rate: \cite{AtIndep} proves it for opposite favorable states with \(b_1b_2>d_1d_2\), and shows that three labels per player suffice when \(b_1b_2\le d_1d_2\). The three-state game of part~2 consists of such a supercritical pair (here \(c_i=1\) and \(b_1b_2=4d_1d_2\)) together with a common favorable state \(G\) carrying a small reserve, and the proof below uses the variables \(X_i,Y_i,U,V\), the source times, the variance bound on pure blocks and the symmetric splitting of \cite{AtIndep}. What is new in part~2 is that the rate survives the addition of a common strictly favorable state; the banking argument of Section~\ref{sec:states-lower} shows that the reserve does not remove it. Part~1 shows that with two states and a common favorable state 12 labels per player suffice. That bound concerns exact independent outcomes; with correlated signals the designer's value in some two-state games with a common dominance state requires a logarithmic number of messages \cite{AtCapacity}.
+
+\subsection{Two states: proof of part 1}
+\label{sec:states-two}
+We first record the moment lemma that does the compression. Fix \(0<Q_b<Q_a\) and \(k_1,k_2>0\). For the four \emph{modes} \(a=(i,v)\), \(i\in\{1,2\}\), \(v\in\{0,1\}\), let \(h_a(Q)\in\mathbb R^4\) have the entry \(1/(Q+k_iv)\) in coordinate \(i\), the entry \(k_iv/(Q(Q+k_iv))\) in coordinate \(2+i\), and zeros elsewhere. Let \(\mathcal W\) be the set of measurable maps \(w:[Q_b,Q_a]\to\Delta_4\) and \(m(w)=\int_{Q_b}^{Q_a}\sum_a w_a(Q)h_a(Q)\,dQ\).
+
+\begin{lemma}\label{lem:moment}
+For every \(w\in\mathcal W\) there is \(w'\in\mathcal W\) with \(m(w')=m(w)\) and a partition of \([Q_b,Q_a]\) into at most 19 intervals on each of which \(w'\) is constant at a vertex of \(\Delta_4\).
+\end{lemma}
+\begin{proof}
+The functions \(h_a\) are continuous on \([Q_b,Q_a]\). The set \(\mathcal W\) is convex and weak-* compact in \(L^\infty\), and \(m\) is affine and weak-* continuous, so \(M=m(\mathcal W)\) is a compact convex subset of \(\mathbb R^4\). Give mode \(a\) the reward \(r_a\in\{1,2,3,4\}\), distinct for the four modes, and let \(R(w)=\int\sum_ar_aw_a\,dQ\) and \(\mathcal V(\mu)=\max\{R(w):w\in\mathcal W,\ m(w)=\mu\}\) for \(\mu\in M\). The maximum is attained by compactness, \(\mathcal V\) is concave (convex combinations of maps realize convex combinations of moments and rewards), and it is bounded on \(M\).
+
+Let \(\mu^*=m(w)\). Suppose first that \(\mu^*\) lies in the relative interior of \(M\). A concave function that is finite on a convex set has a supergradient at every relative interior point \cite[Theorem~23.4]{Rockafellar}: there is \(\lambda\in\mathbb R^4\) with \(\mathcal V(\mu)\le\mathcal V(\mu^*)+\lambda\cdot(\mu-\mu^*)\) for all \(\mu\in M\). Let \(w^*\) attain \(\mathcal V(\mu^*)\). For every \(w\in\mathcal W\),
+\[
+ R(w)-\lambda\cdot m(w)\ \le\ \mathcal V(m(w))-\lambda\cdot m(w)\ \le\ \mathcal V(\mu^*)-\lambda\cdot\mu^*
+ \ =\ R(w^*)-\lambda\cdot m(w^*),
+\]
+so \(w^*\) maximizes \(\int\sum_a\sigma_a w_a\,dQ\) over \(\mathcal W\), where \(\sigma_a(Q)=r_a-\lambda\cdot h_a(Q)\). Comparing with the measurable map that puts all weight on the first maximizing mode shows that \(w^*(Q)\) is supported on \(\arg\max_a\sigma_a(Q)\) for almost every \(Q\). For two modes \(a\ne a'\) put \(P(Q)=Q(Q+k_1)(Q+k_2)>0\). Each coordinate of \(P\,h_a\) is a polynomial of degree at most two, so \(P(\sigma_a-\sigma_{a'})\) is a polynomial of degree at most three whose coefficient of \(Q^3\) is \(r_a-r_{a'}\ne0\). It has at most three roots, and the six pairs give at most 18 points in \([Q_b,Q_a]\). Between consecutive points the maximizing mode is unique and constant, so \(w'=w^*\) is constant at a vertex on each of at most 19 intervals, up to a null set, which we redefine.
+
+If \(\mu^*\) is on the relative boundary of \(M\), choose relative interior points \(\mu_n\to\mu^*\) and maps \(w_n\) as just obtained, with endpoints \(Q_a=t^n_0\ge t^n_1\ge\cdots\ge t^n_{19}=Q_b\) (empty intervals allowed) and vertex words in \(\{1,2,3,4\}^{19}\). Pass to a subsequence with a constant word and convergent endpoints \(t^n_l\to t_l\), and let \(w'\) use the limit endpoints and the same word. Since the \(h_a\) are bounded, \(|m(w_n)-m(w')|\le 2\max_a\|h_a\|_\infty\sum_l|t^n_l-t_l|\to0\), so \(m(w')=\mu^*\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:states}, part 1]
+We use \eqref{eq:twostate} and the notation of Lemma~\ref{lem:charts}, writing a batch of player \(i\) as \((\Delta x,\Delta y)\).
+
+\emph{Step 1 (a finite strict chart).} By Lemma~\ref{lem:charts}(3) and~(1), the outcome has a strict chart \((i_k,\Delta x_k,\Delta y_k)\), \(k=1,\ldots,K\), with terminal masses \((\bar x,\bar y)\) and the low condition. Let \(\gamma_k>0\) be the gain of batch \(k\) against its prefix.
+
+\emph{Step 2 (hardening).} Choose \(\eta>0\) with \(\eta\le\gamma_k/\bigl(2(\Delta x_k+\Delta y_k)\bigr)\) for every nonempty batch and \(\eta\le\min_ig_i(0)/2\), and put \(\delta=\eta/4\). In the \emph{hardened game} the gains are \(g^c_i(x)=g_i(x)-\eta+\delta x\) and the costs \(d^c_i(y)=d_i(y)+\eta-\delta y\). Write \(g^c_i(x)=a_i+b_ix\) and \(d^c_i(y)=c_i-d'_iy\); then \(a_i\ge g_i(0)/2>0\), \(b_i\ge\delta>0\) and \(d'_i=D_i+\delta>0\). For a batch of player \(i\) with prefix \((x_j,y_j)\) the two gains are related by
+\begin{equation}
+ \gamma=\gamma^c+\eta(\Delta x+\Delta y)-\delta(x_j\Delta x+y_j\Delta y)\ \ge\ \gamma^c+\tfrac34\eta(\Delta x+\Delta y),
+ \label{eq:harden}
+\end{equation}
+where \(\gamma\) and \(\gamma^c\) are the gains in the original and the hardened game. Hence every batch of the chart of Step~1 has \(\gamma^c_k\ge\gamma_k-\eta(\Delta x_k+\Delta y_k)\ge\gamma_k/2>0\).
+
+\emph{Step 3 (the cut point).} Traverse the chart continuously: during batch \(k\) the masses of player \(i_k\) move linearly from the prefix to the prefix plus the batch, and the rival is frozen. Let \(P\) be the first point of this path at which \(d^c_i(y_j)\le\eta/2\) for some player \(i\), and let \(P\) be the end of the chart if there is no such point. Up to \(P\) both hardened costs are at least \(\eta/2\). The part of the chart before \(P\) (the batches before the one containing \(P\), and the corresponding fraction of that batch) is a strict chart of the hardened game from \(0\) to \(P\): a fraction of a batch has the same fraction of its gain, since the rival is frozen within it. If \(P\) is the start of the chart, this part and Step~4 are empty.
+
+\emph{Step 4 (compression up to \(P\)).} Along the path up to \(P\) put
+\[
+ U_i=a_j+b_jx_i=g^c_j(x_i),\qquad V_i=c_j-d'_jy_i=d^c_j(y_i),\qquad k_i=d'_j/b_j,\qquad Q=\frac{V_1V_2}{U_1U_2},
+\]
+for \(j\ne i\). All four are positive, and \(Q\) is bounded away from zero up to \(P\). A batch of player \(i\) up to \(P\) has \(\Delta x>0\) (its hardened cost is positive and its hardened gain is positive) and ratio \(v=V_j\Delta y/(U_j\Delta x)\in[0,1)\). Along it,
+\[
+ d\log U_i=\frac{b_j\,dx_i}{U_i},\qquad d\log V_i=-\frac{d'_j\,dy_i}{V_i}=-\frac{k_iv}{Q}\,d\log U_i,\qquad
+ -dQ=(Q+k_iv)\,d\log U_i ,
+\]
+so \(Q\) decreases strictly, and per unit of \(-dQ\) the vector \(\zeta=(\log U_1,\log U_2,-\log V_1,-\log V_2)\) moves by \(h_{(i,v)}(Q)\), whose only nonzero entries are \(1/(Q+k_iv)\) in coordinate \(i\) and \(k_iv/(Q(Q+k_iv))\) in coordinate \(2+i\). These two entries sum to \(1/Q\) and the first is monotone in \(v\), so for fixed \(Q\) the point \(h_{(i,v)}(Q)\) lies on the segment between \(h_{(i,0)}(Q)\) and \(h_{(i,1)}(Q)\). The chart up to \(P\) therefore defines \(w\in\mathcal W\) on \([Q_P,Q_0]\) (with \(Q_0\) and \(Q_P\) the values at \(0\) and at \(P\)) with \(m(w)=\zeta(P)-\zeta(0)\). Lemma~\ref{lem:moment} gives \(w'\) with the same moment, constant at a vertex \((i,v)\) on each of at most 19 intervals. Realize \(w'\) in order of decreasing \(Q\): on an interval \([Q'',Q']\) with vertex \((i,v)\), let player \(i\) move alone with \(\Delta\log U_i=\log\bigl((Q'+k_iv)/(Q''+k_iv)\bigr)\) and \(\Delta(-\log V_i)=\log(Q'/Q'')-\Delta\log U_i\). This is a single batch with \(V_j\Delta y=v\,U_j\Delta x\), weakly feasible in the hardened game since \(v\le1\), and it moves \(Q\) from \(Q'\) to \(Q''\). The masses are monotone and end at \(P\) because the moment is unchanged, so they stay in \([0,1]\). Consecutive intervals of the same player form one batch (the rival is frozen, and gains add). The result is a weak chart of the hardened game from \(0\) to \(P\) whose batches alternate between the players, at most 19 in all.
+
+\emph{Step 5 (after \(P\)).} If \(P\) is not the end of the chart, let \(i\) be a player with \(d^c_i(y^P_j)\le\eta/2\). In the original game its cost there is \(d_i(y^P_j)=d^c_i(y^P_j)-\eta+\delta y^P_j\le-\eta/4<0\). Append one batch of player \(i\) with all its remaining masses \((\bar x_i-x^P_i,\bar y_i-y^P_i)\); its gain \(g_i(x^P_j)\Delta x-d_i(y^P_j)\Delta y\) is strictly positive if the batch is nonempty. Then append one batch of player \(j\) with all its remaining masses. Its rival is now at its terminal masses, so its gain is \(g_j(\bar x_i)\Delta x_j-d_j(\bar y_i)\Delta y_j\). In the chart of Step~1 the part after \(P\) of player \(j\)'s batches has the same total masses and strictly positive gains against prefixes that are at most \((\bar x_i,\bar y_i)\); since \(g_j\) is nondecreasing and \(d_j\) nonincreasing, the gain of the new batch is at least the sum of those gains, hence strictly positive if the batch is nonempty.
+
+\emph{Step 6 (back to the original game).} By \eqref{eq:harden}, every batch of Step~4 has gain at least \(\tfrac34\eta(\Delta x+\Delta y)>0\) in the original game, and the batches of Step~5 are strict there. The terminal masses are \((\bar x,\bar y)\), so the low condition of Step~1 still holds, and Lemma~\ref{lem:charts}(2) gives an independent experiment that implements the outcome. Since the at most 19 batches of Step~4 alternate between the players, each player has at most 10 of them, and Step~5 adds at most one per player. With one low label, each player has at most 12 labels.
+\end{proof}
+
+\paragraph{Remarks.}
+The proof gives at most 11 high labels and one low label per player. The first version of the argument gave a bound of 22 labels per player; the proof here gives 12, and we do not know the least bound. The cut point of Step~3 replaces a limit argument: the hardened cost stays positive up to \(P\), where the original cost is already negative, so no batch has to cross a zero of the cost. The hardening also handles zero slopes \(B_i=0\) or \(D_i=0\) without a separate argument. The argument does not equate all weakly feasible outcomes with the closure of exact outcomes when there are costless types. The program \texttt{check\_two\_state\_compiler.py} follows Steps~1 to~6 on four rational games (Section~\ref{sec:scope}).
+
+\subsection{Three states: the game and the lower bound}
+\label{sec:states-lower}
+There are three equiprobable states. In state \(F_i\) player \(i\) has gain \(a_i+b_is_j\) and player \(j\) has gain \(-(1-d_js_i)\); in the third state \(G\) the gains are constants \(g_i>0\). Let \(s=1/10000\) and
+\[
+ \begin{array}{c|cccc}
+ i&a_i&b_i&d_i&g_i\\ \hline
+ 1&3s/4&7/2&7/8&s/(32b_2)\\
+ 2&3s/32&127/128&127/128&s/(4b_1).
+ \end{array}
+\]
+For a chart, \(x_i\), \(y_i\) and \(h_i\) denote player \(i\)'s adoption masses in its own favorable state \(F_i\), in its costly state \(F_j\), and in \(G\). Put \(X_i=1-d_jx_i\) (the cost of player \(j\) in \(F_i\)) and \(Y_i=a_j+b_jy_i\) (the gain of player \(j\) in \(F_j\)), for \(j\ne i\). By \eqref{eq:labelgain}, a batch \((\Delta x,\Delta y,\Delta h)\) of player \(i\) has gain proportional to \(Y_j\Delta x+g_i\Delta h-X_j\Delta y\). The \emph{target} has \(x_i=1\) and \(h_i=1\) for both players and
+\[
+ y_1^*=\frac{2173}{317500},\qquad y_2^*=\frac{253}{140000},\qquad\text{that is,}\qquad Y_1=68s,\quad Y_2=64s;
+\]
+in each state the target action law is the product of these adoption probabilities. Put
+\[
+ U=X_1Y_2,\qquad V=X_2Y_1,\qquad s_i=-\log X_i\ \text{(the source time of player \(i\))},\qquad \phi(q)=\frac{3q}{4+q}.
+\]
+At the start \(U=a_1=3s/4\) and \(V=a_2=3s/32\); at the target \(X_1=1/128\), \(X_2=1/8\), \(U=s/2\) and \(V=17s/2\).
+
+\paragraph{Accounting.}
+Take a weak chart. Split each batch \((\Delta x,\Delta y,\Delta h)\) of player \(i\) into a \emph{favorable part} \((\Delta x,\Delta y^F)\) with \(\Delta y^F=\min(\Delta y,\,Y_j\Delta x/X_j)\) and a \emph{reserve part} \((0,\Delta y-\Delta y^F,\Delta h)\); by weak feasibility \(X_j(\Delta y-\Delta y^F)\le g_i\Delta h\). Traverse the favorable part continuously with \(x_i\) increasing linearly and \(y_i\) proportionally, the rival frozen, and then the reserve part. Since \(dX_1=-d_2\,dx_1\), \(ds_1=d_2\,dx_1/X_1\), \(dU=Y_2\,dX_1\) and \(dV=b_2X_2\,dy_1\), on a favorable part of player 1
+\[
+ \frac{dU}{ds_1}=-U,\qquad \frac{dV}{ds_1}=v_1U,\qquad v_1=\frac{b_2}{d_2}\cdot\frac{X_2\Delta y^F}{Y_2\Delta x}\in[0,1],
+\]
+because \(b_2/d_2=1\); symmetrically on a favorable part of player 2
+\[
+ \frac{dV}{ds_2}=-V,\qquad \frac{dU}{ds_2}=v_2V,\qquad v_2=\frac{b_1}{d_1}\cdot\frac{X_1\Delta y^F}{Y_1\Delta x}\in[0,4],
+\]
+because \(b_1/d_1=4\). A reserve part of player 1 raises \(V\) by \(b_2X_2(\Delta y-\Delta y^F)\le b_2g_1\Delta h\), and one of player 2 raises \(U\) by at most \(b_1g_2\Delta h\). The total reserve credits \(u\) to \(U\) and \(v\) to \(V\) therefore satisfy \(u\le b_1g_2=s/4\) and \(v\le b_2g_1=s/32\).
+
+\paragraph{Banking.}
+Let \(U^*\) be \(U\) plus the part of \(u\) not yet credited, and \(V^*\) likewise; put \(W^*=U^*+V^*\) and \(Y_2^*=U^*/X_1\). Then \(U^*\ge U\), \(V^*\ge V\), and
+\[
+ U^*(0)=I:=\tfrac34s+u,\quad V^*(0)=J:=\tfrac{3}{32}s+v,\quad U^*_f=U_f,\quad V^*_f=V_f,\quad Y_2^*(0)=I,\quad Y^*_{2,f}=Y_{2,f},
+\]
+where the subscript \(f\) denotes terminal values. Reserve parts leave \(U^*\), \(V^*\), \(X_1\), hence \(W^*\) and \(Y^*_2\), unchanged. On a favorable part of player 1, \(dW^*/ds_1=(v_1-1)U\le0\) and \(d\log Y^*_2/ds_1=1-U/U^*\ge0\). On a favorable part of player 2, \(X_1\) is constant and
+\[
+ q:=\frac{v_2V}{U^*}=\frac{d\log Y^*_2}{ds_2},\qquad \frac{d\log W^*}{ds_2}=\frac{(v_2-1)V}{W^*}.
+\]
+If \(v_2\le1\) this is at most \(0\le\phi(q)\). If \(v_2>1\), then \(W^*\ge U^*+V\) and \(V=qU^*/v_2\) give \(d\log W^*/ds_2\le(v_2-1)q/(v_2+q)\le\phi(q)\), because \((v-1)q/(v+q)\) is nondecreasing in \(v\) and equals \(\phi(q)\) at \(v=4\). Put \(D=\phi(q)-d\log W^*/ds_2\ge0\) on favorable parts of player 2. One checks the identities
+\begin{equation}
+ \phi(q)-\frac{(v-1)q}{v+q}=\frac{q(1+q)(4-v)}{(4+q)(v+q)},\qquad
+ \phi(q_0)+\phi'(q_0)(q-q_0)-\phi(q)=T(q):=\frac{12\,(q-q_0)^2}{(4+q)(4+q_0)^2}.
+ \label{eq:identities}
+\end{equation}
+
+\paragraph{The integrated inequality.}
+Let \(S=s_{2,f}=-\log X_{2,f}\) be the total source time of player 2, \(\Lambda=\log(Y_{2,f}/I)\) and \(q_0=\Lambda/S\). Since \(\log Y_2^*\) does not decrease on the other parts, \(\int q\,ds_2\le\Lambda\), the integral being over the favorable parts of player 2 in their source time. Since \(\log W^*\) does not increase on the other parts,
+\[
+ \log\frac{U_f+V_f}{I+J}\le\int\bigl(\phi(q)-D\bigr)ds_2
+ =S\phi(q_0)+\phi'(q_0)\Bigl(\int q\,ds_2-\Lambda\Bigr)-\int T\,ds_2-\int D\,ds_2 ,
+\]
+and \(\phi'>0\) gives
+\begin{equation}
+ \int T\,ds_2+\int D\,ds_2\ \le\ \Gamma(I,J):=\log(I+J)+S\,\phi\bigl(\log(Y_{2,f}/I)/S\bigr)-\log(U_f+V_f).
+ \label{eq:gamma}
+\end{equation}
+On the rectangle \(I\in[3s/4,s]\), \(J\in[3s/32,s/8]\), and when \(Y_{2,f}\ge s\), \(\Gamma\) is increasing in \(J\) and in \(\log I\): \(\partial\Gamma/\partial\log I=I/(I+J)-\phi'(q_0)\ge6/7-3/4>0\), since \(I/J\ge6\) and \(\phi'(q)=12/(4+q)^2\le3/4\) for \(q\ge0\). Hence \(\Gamma(I,J)\le\Gamma_{\rm full}:=\Gamma(s,s/8)\), a function of the terminal masses alone:
+\[
+ \Gamma_{\rm full}=\log\tfrac{9s}{8}+S\,\phi\bigl(\log(Y_{2,f}/s)/S\bigr)-\log(X_{1,f}Y_{2,f}+X_{2,f}Y_{1,f}).
+\]
+At the target \(S=\log8\), \(\log(Y_{2,f}/s)/S=\log64/\log8=2\), \(\phi(2)=1\) and \(U_f+V_f=9s\), so \(\Gamma_{\rm full}=\log(9s/8)+\log8-\log(9s)=0\).
+
+\paragraph{The target is not attained.}
+If a weak chart has the target's terminal masses, then \(\Gamma_{\rm full}=0\). Since \(\Gamma\) is strictly increasing in \(I\) and \(J\) and the left side of \eqref{eq:gamma} is nonnegative, \(I=s\) and \(J=s/8\), so \(q_0=2\), and \(T=0\) and \(D=0\) almost everywhere on the favorable parts of player 2. Then \(q=q_0=2\) there, and by \eqref{eq:identities} \(D=0\) forces \(v_2=4\) (for \(v_2<1\), \(D\ge\phi(q)>0\)). So \(\tilde q:=4V/U^*\) equals \(q=2\) almost everywhere on these parts. But on a favorable part of player 2
+\begin{equation}
+ \frac{d\log\tilde q}{ds_2}=\frac{d\log V}{ds_2}-\frac{d\log U^*}{ds_2}=-1-q<0,
+ \label{eq:drift}
+\end{equation}
+so \(\tilde q\) is strictly decreasing on each such part, and these parts have total length \(S=\log8>0\). This is a contradiction. So no weak chart, and by Lemma~\ref{lem:charts} no finite and no standard Borel independent experiment, implements the target.
+
+\paragraph{The lower bound.}
+Let \(\epsilon_0=s/5\), \(\epsilon\le\epsilon_0\), and take a finite independent experiment within \(\epsilon\) of the target, with \(K_i\) labels for player \(i\). Each marginal adoption probability is within \(\epsilon\) of the target's, so its strict chart (Lemma~\ref{lem:charts}(1)), which has at most \(K_i\) batches of player \(i\), has terminal masses in the box \(\mathcal B_0\) given by \(1-\epsilon_0\le x_i\le1\) and \(|y_i-y_i^*|\le\epsilon_0\). On \(\mathcal B_0\) all quantities under logarithms in \(\Gamma_{\rm full}\) are bounded away from zero, so \(\Gamma_{\rm full}\) is smooth there and \(\Gamma_{\rm full}\le\mathcal L\epsilon\), where \(\mathcal L\) is the maximum over \(\mathcal B_0\) of the \(\ell^1\) norm of its gradient. We also use the following ranges on \(\mathcal B_0\), all elementary: \(S\in[\log8-7\epsilon_0,\log8]\); \(Y_{2,f}\in[63.3s,64.7s]\), hence \(q_0\in[19/10,11/5]\) for every \(I\in[3s/4,s]\); along the path \(V\ge X_{2,f}a_2\ge3s/256\), \(V\le Y_{1,f}\le69s\), \(U^*\ge X_{1,f}a_1\ge3s/512\) and \(U^*\le Y_{2,f}+s/4\le65s\). Hence on favorable parts of player 2
+\[
+ \kappa:=\frac{3}{4160}\ \le\ \tilde q\ \le\ \bar q:=47104,\qquad q=\tfrac{v_2}{4}\tilde q\le\tilde q .
+\]
+Let \(E_1\) be the set where \(q\ge q_0/2\) and \(E_2\) the rest. On \(E_2\), \(T\ge c_T:=12(19/20)^2/\bigl((4+11/10)(4+11/5)^2\bigr)>0.055\), so \(|E_2|\le\int T/c_T\). On \(E_1\), \(q\ge19/20\), and \eqref{eq:identities} together with \(D\ge\phi(q)\) when \(v_2<1\) gives \(D\ge c_D(4-v_2)\) with \(c_D=(19/20)(39/20)/(4+19/20)^2>0.075\). Since \((\tilde q-q)^2=((4-v_2)/4)^2\tilde q^2\le\frac{4-v_2}{4}\bar q^2\) and \((q-q_0)^2=T(4+q)(4+q_0)^2/12\le T(4+\bar q)(31/5)^2/12\),
+\[
+ \int(\tilde q-q_0)^2\,ds_2\ \le\ 2\int(\tilde q-q)^2+2\int(q-q_0)^2\ \le\ C_3\Bigl(\int T\,ds_2+\int D\,ds_2\Bigr)\ \le\ C_3\mathcal L\epsilon,
+\]
+with \(C_3=2\bar q^2\max\{1/(4c_D),1/c_T\}+(4+\bar q)(31/5)^2/6\).
+
+By \eqref{eq:drift}, \(d\tilde q/ds_2\le-\tilde q\le-\kappa\) on favorable parts of player 2; reserve parts of player 2 leave \(U^*\) and \(V\), hence \(\tilde q\), unchanged; and the source time of player 2 advances only on its favorable parts. Hence on \([0,S]\), as a function of \(s_2\), \(\tilde q\) is continuous with derivative at most \(-\kappa\) on every interval that contains no batch of player 1, and in particular on the interval of each batch of player 2. On such an interval of length \(l\),
+\[
+ \int(\tilde q-q_0)^2\,ds_2\ \ge\ \frac{1}{2l}\int\!\!\int\bigl(\tilde q(\sigma)-\tilde q(\sigma')\bigr)^2d\sigma\,d\sigma'\ \ge\ \frac{\kappa^2}{2l}\int_0^l\!\!\int_0^l(\sigma-\sigma')^2\,d\sigma\,d\sigma'=\frac{\kappa^2l^3}{12}.
+\]
+The batches of player 1 sit at at most \(K_1\) positions of \(s_2\), which cut \([0,S]\) into at most \(K_1+1\) such intervals, and the batches of player 2 cut it into at most \(K_2\). For \(r\) intervals with lengths summing to \(S\), \(\sum l^3\ge S^3/r^2\). Therefore
+\[
+ \frac{\kappa^2S^3}{12(K_1+1)^2}\le C_3\mathcal L\epsilon,\qquad \frac{\kappa^2S^3}{12K_2^2}\le C_3\mathcal L\epsilon ,
+\]
+so each player has at least \(\kappa S^{3/2}(12C_3\mathcal L\epsilon)^{-1/2}-1\) labels, which is at least \(c\,\epsilon^{-1/2}\) with \(c=\kappa(\log8-7\epsilon_0)^{3/2}(48C_3\mathcal L)^{-1/2}\) once \(\epsilon\) is small enough that the subtracted 1 is at most half of the first term; decreasing \(\epsilon_0\) if necessary, this holds for all \(\epsilon\le\epsilon_0\). The constants \(\kappa,\bar q,c_T,c_D,C_3\) are explicit, and \(\mathcal L\) and \(\epsilon_0\) depend only on the game and the target. They are far from sharp.
+
+\subsection{Three states: the matching construction}
+\label{sec:states-upper}
+In units of \(s\), consider the following \emph{reference chart}. Both players first use all their \(G\) mass in reserve labels, raising \((U,V)\) from \((3/4,3/32)\) to \((1,1/8)\). Player 1 then moves alone with \(v_1=1\) for source time \(\log(4/3)\), reaching \((3/4,3/8)\). Then both move together with \(v_1=1\), \(v_2=4\) and equal source speeds for source time \(\log8\) each: the flow is \(\dot{(U,V)}=M(U,V)\) with \(M=\bigl(\begin{smallmatrix}-1&4\\1&-1\end{smallmatrix}\bigr)\), whose eigenvector \((2,1)\) has eigenvalue 1, so \((U,V)\) is multiplied by 8 and reaches \((6,3)\). Finally player 1 moves alone with \(v_1=1\) for source time \(\log12\), reaching \((1/2,17/2)\). The source totals are \(\log(4/3)+\log8+\log12=\log128\) and \(\log8\), so \(x_1=x_2=1\), and the endpoint is the target.
+
+For an integer \(N\ge1\) let \(\delta=N^{-2}\) and \(h=(\log8)/N\), and build a finite independent experiment as follows. Each player has one reserve label with its whole \(G\) mass and \(\Delta y\) equal to \(1-\delta\) times its funding capacity. Player 1 then has one label for source time \(\log(4/3)\). The simultaneous segment is replaced by \(N\) cells, each consisting of a part of player 1 of source time \(h/2\), a part of player 2 of source time \(h\), and a part of player 1 of source time \(h/2\); adjacent parts of player 1 form one label. Player 1 ends with source time \(\log12\). In every favorable part \(\Delta y\) is \(1-\delta\) times the capacity \(Y_j\Delta x/X_j\), that is, \(v_1=1-\delta\) and \(v_2=4(1-\delta)\). Each player's low label has all its remaining mass, which lies in its costly state only. Every high label has gain \(\delta\) times its capacity, which is positive; each low label has gain \(-X_{j,f}(1-y_i)<0\). By Lemma~\ref{lem:charts}(2) the experiment implements its chart. The source totals are exact, so \(x_1=x_2=1\) and \(h_1=h_2=1\), and each player has at most \(N+3\) labels.
+
+Its error comes from the splitting and from \(\delta\). Let \(A_\delta=\bigl(\begin{smallmatrix}-1&0\\1-\delta&0\end{smallmatrix}\bigr)\) and \(B_\delta=\bigl(\begin{smallmatrix}0&4(1-\delta)\\0&-1\end{smallmatrix}\bigr)\) be the generators of the two favorable parts in their source times, so that \(\|A_\delta\|_\infty\le1\), \(\|B_\delta\|_\infty\le4\). A cell acts on \((U,V)\) as \(P=e^{A_\delta h/2}e^{B_\delta h}e^{A_\delta h/2}\), to be compared with \(E=e^{(A_\delta+B_\delta)h}\). Multiplying the series shows that the coefficients of \(h^0,h^1,h^2\) in \(P\) are \(I\), \(A_\delta+B_\delta\) and \((A_\delta+B_\delta)^2/2\), as in \(E\), and the coefficient of \(h^k\) in either has norm at most \(5^k/k!\). Hence \(\|P-E\|_\infty\le(5h)^3e^{5h}/3\), and since \(\|P\|_\infty,\|E\|_\infty\le e^{5h}\),
+\[
+ \|P^N-E^N\|_\infty\le N\,e^{5Nh}\,\frac{(5h)^3e^{5h}}{3}\le \frac{125(\log8)^3\,8^{10}}{3}\,N^{-2}.
+\]
+Replacing \(\delta\) by 0 changes each generator by at most \(4\delta\) in norm and the reserves by at most \(\delta s\), which moves the endpoint by \(O(\delta)\) by Gronwall's inequality over the bounded total source time \(\log128+\log8\). So \((U_f,V_f)\) differs from \((s/2,17s/2)\) by at most \(C_4sN^{-2}\), with \(C_4\) explicit from these bounds. Since \(X_{1,f}=1/128\) and \(X_{2,f}=1/8\) are exact, \(|y_2-y_2^*|=128|U_f-s/2|/b_1\) and \(|y_1-y_1^*|=8|V_f-17s/2|/b_2\). In each state the conditional action law is a product that differs from the target's in one coordinate, so the error is \(\max_i|y_i-y_i^*|\le C_5N^{-2}\). Given \(\epsilon\le\epsilon_0\), take \(N=\lceil(C_5/\epsilon)^{1/2}\rceil\): the error is at most \(\epsilon\) and each player has at most \((C_5/\epsilon)^{1/2}+4\le C\epsilon^{-1/2}\) labels. Letting \(N\to\infty\) shows that the target is a limit of finite independent outcomes. This completes the proof of Theorem~\ref{thm:states}.
+
+The program \texttt{check\_three\_state\_rate.py} builds the same kind of design with rational cell ends (\(X_2\) falls in \(N\) equal steps, and the half parts of player 1 end at arithmetic midpoints, a split that is symmetric up to \(O(h^2)\); the printed errors fall like \(N^{-2}\)), with \(\delta=1/(1000N^2)\), and computes its least equilibrium exactly.
+
+\section{Independent coordination on directed rings}
+\label{sec:rings}
+We now keep two states but allow \(n\ge2\) players. In the favorable state \(F\) player \(i\)'s gain is \(\alpha_i+\beta_is_{i-1}\) and in the adverse state \(A\) it is \(-(\gamma_i-\delta_is_{i-1})\), where indices are cyclic, \(\alpha_i>0\), \(\beta_i,\delta_i\ge0\) and \(\gamma_i-\delta_i>0\). Each player strictly favors the high action in \(F\) and the low action in \(A\) at every rival profile, and depends only on its predecessor, the same predecessor in both states. With prior odds absorbed, a batch of player \(i\) with masses \((\Delta x,\Delta y)\) in \((F,A)\) has gain proportional to \(g_i(x_{i-1})\Delta x-d_i(y_{i-1})\Delta y\), with \(g_i(x)=\frac{p_F}{p_A}(\alpha_i+\beta_ix)>0\) and \(d_i(y)=\gamma_i-\delta_iy>0\).
+
+\begin{theorem}
+\label{thm:ring}
+Consider outcomes implemented in the least equilibrium by conditionally independent standard Borel experiments.
+\begin{enumerate}
+\item[(a)] If the interaction graph (an edge from \(j\) to \(i\) when \(i\)'s gain depends on \(j\)'s action) is acyclic, with any finite number of states and any gains nondecreasing in the other players' actions, one high label and one low label per player suffice.
+\item[(b)] On a directed predecessor ring as above, if \(\delta_i=0\) for all \(i\) (adverse costs do not depend on the predecessor) or \(\beta_i=0\) for all \(i\) (favorable gains do not depend on the predecessor), at most three high labels and one low label per player suffice, for every number of players.
+\item[(c)] On a ring of two players, at most 12 labels per player suffice (Theorem~\ref{thm:states}, part~1).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:charts}(3) and~(1) the outcome has a strict chart with terminal masses \((\bar x,\bar y)\) and the low condition; by Lemma~\ref{lem:charts}(2) it suffices to produce a strict chart with the same terminal masses and the stated numbers of batches.
+
+(a) Order the players topologically and let each player move once, with all its terminal masses, in that order. When player \(i\) moves, every player it depends on is at its terminal masses, which are at least the prefixes of player \(i\)'s original batches. Since \eqref{eq:labelgain} is nondecreasing in the prefix and linear in the masses, the gain of the single batch is at least the sum of the gains of player \(i\)'s original batches, which is positive.
+
+(b) Suppose \(\delta_i=0\) for all \(i\). Index the original batches by times \(t=1,\ldots,K\), one player per time, and let \(\mathcal T_i\) be the times of player \(i\) and \(\mu_t=\Delta x_t\). A batch with \(\Delta x_t=0\) would have gain \(-\gamma_i\Delta y_t\le0\), so \(\mu_t>0\) for every batch. Write \(x_j(t)=\sum_{u\in\mathcal T_j,\,u<t}\mu_u\). The \emph{credit} of player \(i\) is
+\[
+ \mathcal C_i=\sum_{t\in\mathcal T_i}g_i(x_{i-1}(t))\,\mu_t=\tfrac{p_F}{p_A}\Bigl(\alpha_i\bar x_i+\beta_i\sum_{t\in\mathcal T_i}\mu_t\,x_{i-1}(t)\Bigr),
+\]
+and summing the strict inequalities \(\gamma_i\Delta y_t<g_i(x_{i-1}(t))\mu_t\) gives \(\gamma_i\bar y_i<\mathcal C_i\) for every player with \(\mathcal T_i\neq\emptyset\). Exchanging the order of summation,
+\[
+ \sum_{u\in\mathcal T_{i+1}}\mu_u\,x_i(u)=\sum_{t\in\mathcal T_i}\mu_t\bigl(\bar x_{i+1}-x_{i+1}(t)\bigr),
+\]
+so the masses \((\mu_t)_{t\in\mathcal T_i}\) enter the credits only through \(\sum_t\mu_t\,w_t\) with \(w_t=\bigl(1,\,x_{i-1}(t),\,\bar x_{i+1}-x_{i+1}(t)\bigr)\in\mathbb R^3\) (for \(n=2\) the second and third entries refer to the same rival). By Carath\'eodory's theorem for cones, this vector is a nonnegative combination of at most three of the \(w_t\); replacing the masses of player \(i\) by the coefficients of such a combination keeps \(\bar x_i\), \(\mathcal C_i\) and \(\mathcal C_{i+1}\), and no other credit depends on the times of player \(i\). Do this for \(i=1,\ldots,n\) in turn, each time with the current masses of the other players. Now every player has at most three times \(t\) with \(\mu'_t>0\), all credits are unchanged, and the new credits of the atoms, \(c_t=g_i(x'_{i-1}(t))\mu'_t>0\), sum to \(\mathcal C_i\). Give the atom at time \(t\) the adverse mass \(\Delta y'_t=\bar y_i\,c_t/\mathcal C_i\). Its gain is \(c_t(1-\gamma_i\bar y_i/\mathcal C_i)>0\), and the terminal masses are unchanged. Players with \(\bar x_i=0\) have \(\bar y_i=0\) and no batch.
+
+If instead \(\beta_i=0\) for all \(i\), exchange the roles of the two states: the favorable gain \(g_i\) is constant, the cost of player \(i\) is \(\mathcal K_i=\sum_{t}d_i(y_{i-1}(t))\Delta y_t=\gamma_i\bar y_i-\delta_i\sum_t\Delta y_t\,y_{i-1}(t)\), and the strict inequalities give \(\mathcal K_i<g_i\bar x_i\). Apply the same reduction to the adverse masses \(\Delta y_t>0\), with \(w_t=\bigl(1,\,y_{i-1}(t),\,\bar y_{i+1}-y_{i+1}(t)\bigr)\), which keeps \(\bar y_i\), \(\mathcal K_i\) and \(\mathcal K_{i+1}\). Give the atom at time \(t\), of cost \(k_t=d_i(y'_{i-1}(t))\Delta y'_t>0\), the favorable mass \(\Delta x'_t=\bar x_i\,k_t/\mathcal K_i\); its gain is \(k_t(g_i\bar x_i/\mathcal K_i-1)>0\). A player with \(\bar y_i=0\) moves once with \((\bar x_i,0)\), with gain \(g_i\bar x_i>0\), at any time.
+
+(c) is Theorem~\ref{thm:states}, part~1, applied with \(G=F\) and \(B=A\).
+\end{proof}
+
+The reduction in (b) is the Carath\'eodory step of the cost-representation lemma of \cite[Section~2]{AtLimits}, which treats constant favorable gains and full adoption with \(n+1\) atoms per player and adverse state; on a ring a player's timing enters only two credits, so three atoms suffice, and the targets may be fractional. The program \texttt{check\_rings\_one\_sided.py} carries out (a) and both cases of (b) on rings of three to six players (Section~\ref{sec:scope}).
+
+\subsection{General rings: a claim and a sketch}
+When both the favorable gain and the adverse cost depend on the predecessor, the funding inequality of a batch involves the ratio \(f_i=g_i(x_{i-1})/d_i(y_{i-1})\), which is not linear in the predecessor's timing, and the reduction of Theorem~\ref{thm:ring}(b) does not apply. We state what we expect and sketch an argument, which we do not claim as a proof.
+
+\begin{claim}\label{cl:ring}
+For each number of players \(n\ge3\) and each compact box of coefficients with \(\alpha_i\) and \(\gamma_i-\delta_i\) bounded below by a positive constant, there is a number \(\mathcal N\) such that every outcome implemented in the least equilibrium by a conditionally independent standard Borel experiment on a directed predecessor ring is implemented by a finite one with at most \(\mathcal N\) labels per player. The bound \(\mathcal N\) depends only on the player count and the payoff box (the argument sketched below gives a bound that grows with the player count); the same holds for networks whose nontrivial strongly connected components are directed rings, with arbitrary monotone effects from upstream components.
+\end{claim}
+
+\paragraph{Sketch of an argument.}
+Compress a weak funding path with fixed target \((\bar x,\bar y)\), \(0\le dy_i\le f_i\,dx_i\), using the clock \(\sum_ix_i\). If some player has no favorable mass the active graph is acyclic and Theorem~\ref{thm:ring}(a) applies, so consider one intact ring. Use virtual capacities \(z_i\) with physical adverse prefix \(\min(z_i,\bar y_i)\), smoothed by clamps of width \(\xi\), run at full capacity \(\dot z_i=u_if_i\) with controls \(u_i=\dot x_i\ge0\), \(\sum_iu_i=1\), \(\int u_i=\bar x_i\), and maximize \(-b^{-1}\sum_i\exp[-b(z_i(T)-\bar y_i)]\) with \(b\to\infty\), \(\xi b\to0\). Because \(\dot x=u\) does not depend on \(z\) and the quota vector \(\bar x\) lies in the relative interior of \(\{x\ge0:\sum_ix_i=T\}\), the reachable quota variations span the whole tangent plane \(\sum_i\delta x_i=0\); hence the abnormal multiplier vanishes and the Pontryagin maximum principle holds in normal form, with constant quota multipliers determined up to a common constant. The adjoints \(\lambda_i\) are positive and nonincreasing, and the gaps \(v_i=H-\sigma_i\) between the maximal score and the score of mode \(i\) satisfy
+\[
+ \dot v_i=\lambda_{i+1}u_{i+1}H_{i+1,i}-\lambda_iu_{i-1}H_{i,i-1},\qquad H_{l,l-1}=f_{l,x_{l-1}}+f_{l-1}f_{l,z_{l-1}},
+\]
+which uses only one-predecessor dependence. On windows of a uniform length \(\delta_0\) on which all prices are positive and the clamp branches are fixed, pick the edge \(i\to j\) with the largest adverse slope \(D_j\). A second-variation argument, in which a bump perturbation of player \(i\)'s source path in the kernel of the first endpoint variation has strictly positive projected second variation of order \(D_j\int\mu_ju_j\eta^2\), shows that the law of \(x_i\) sampled by the activity of \(j\) has at most \(n+2\) support points on the window. Splitting at those levels leaves pieces in which \(i\) or \(j\) is inactive, so the ring is broken and the piece is compacted topologically; pieces in which all adverse costs are constant are compacted by the reduction of Theorem~\ref{thm:ring}(b) (three atoms per player and piece suffice there). Pieces with some zero prices are split once more by the sign of \(\dot v_i\). Counting windows, regimes and pieces gives a bound that depends only on \(n\) and the box. Exact outcomes then follow by hardening and restoring the gains as in Section~\ref{sec:states-two}, and components are composed in topological order, with rings of length two handled by Theorem~\ref{thm:states}.
+
+The sketch is not a proof. The existence of maximizers for the smoothed problems and the passage to the limit \(b\to\infty\), \(\xi\to0\) are stated without detail, and the constants \(C\), \(c\) and \(\delta_0\) of the second-variation estimate (which involve Gronwall factors that grow exponentially in \(n\) and bounds on ratios of adjoints) are not computed, so no explicit value of \(\mathcal N\) is obtained. The finite-dimensional steps (the gap equation, the curvature bound and the kernel argument) were derived again in the separate check described in Section~\ref{sec:how}, but the global bound was not.
+
+\paragraph{Remark (deciding a given cap).}
+Independently of Claim~\ref{cl:ring}, for any explicit cap on the number of labels, exact feasibility on rational input is a finite semialgebraic decision problem: for each of the finitely many orders of the players' batches, the stage funding inequalities, the terminal equalities and the low condition are polynomial inequalities in the batch masses.
+
+\section{Conclusion}\label{sec:concl}
+Finite information can preserve the exact terminal implications of iterated reasoning without preserving its chronology. This distinction explains both why local recoding works for ICR and why no finite label bound follows from it; that a fixed game can need arbitrarily many labels for exact targets was already known for correlated messages from our earlier text \cite{AtFinite}, and here it holds with conditionally independent implementations, at a linear rate in the index. When conjectures cannot condition directly on nature, binding interior actions may require an entire continuum of decision rules: a finite garbling of the given experiment then fails even though the same outcome may be attainable after redesign. In independent binary coordination with two players and a common favorable state, two states admit a uniform bound of 12 labels per player, while three states need order \(\epsilon^{-1/2}\) labels in one fixed game; the mechanism of the second result is that of the two-state opposite-role games of \cite{AtIndep}, and what is shown here is that a common favorable state does not remove it. On directed rings, one-sided predecessor effects admit three high labels per player for any number of players. The results leave open a proof of Claim~\ref{cl:ring}, a general bound or counterexample for bidirectional peer effects with common state signs, and exact finite redesign for unrestricted partially correlated rationalizability.
+
+\section{Scope and programs}\label{sec:scope}
+{\sloppy The general results are proved analytically; the programs check finite instances. \texttt{check\_constructions.py}, the program of the original text with three printed lines corrected, checks in exact rational arithmetic the label laws and funding identities of the construction of Section~\ref{sec:nonuniform} (iterating least and greatest best responses for \(L=2,5,8\)), the prior and the equal-bin loss \(1/(18K^2)\) of Section~\ref{sec:partial}, the rational endpoints of the three-state reference chart of Section~\ref{sec:states-upper}, the second-order agreement of the symmetric splitting, and two scalar inequalities. \texttt{check\_independent.py} is a separately written check of the same three sections. \texttt{check\_two\_state\_compiler.py} follows the proof of Theorem~\ref{thm:states}, part~1, on four rational games, \texttt{check\_three\_state\_rate.py} checks the constants of Section~\ref{sec:states-lower} and builds the designs of Section~\ref{sec:states-upper}, and \texttt{check\_rings\_one\_sided.py} carries out the reductions of Theorem~\ref{thm:ring}(a) and~(b). No program tests a lower bound (Theorems~\ref{thm:nonuniform}, \ref{thm:partial} and~\ref{thm:states}, part~2), Theorem~\ref{thm:recode}, or Claim~\ref{cl:ring}.\par}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, the arguments for them, the first programs and the original text were obtained mainly with Astra~6.2. Claude Fable~5.2 was used for the independent checks described below and for the corrections that came out of them. In that checking stage the full proofs of Lemmas~\ref{lem:charts} and~\ref{lem:moment}, of both parts of Theorem~\ref{thm:states} and of Theorem~\ref{thm:ring} were written out with Claude Fable~5.2, starting from the arguments of the original text, the ring result was restricted to the cases proved in full, and the programs \texttt{check\_two\_state\_compiler.py}, \texttt{check\_three\_state\_rate.py} and \texttt{check\_rings\_one\_sided.py} were added. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~\ref{thm:recode}, \ref{thm:nonuniform}, \ref{thm:partial}, \ref{thm:states} (both parts) and~\ref{thm:ring}, Lemmas~\ref{lem:charts} and~\ref{lem:moment}, the remarks after Theorem~\ref{thm:states}, part~1, and the remark on deciding a given cap are proved in the text; the proofs contain no computer-assisted step. Claim~\ref{cl:ring} is not proved: Section~\ref{sec:rings} gives only a sketch, without the limit arguments and without the constants. The scope remark at the end of Section~\ref{sec:recode} has a short argument and is not used elsewhere. Two results overlap with our earlier public texts. The existence of a fixed game whose exact targets need arbitrarily many labels is already in \cite{AtFinite}, for correlated messages and with targets that are also terminal ICR sets; Theorem~\ref{thm:nonuniform} adds product targets, the rate \(\Theta(L)\) in its family, and the per-branch cap under free public disclosure. The three-state game of Theorem~\ref{thm:states}, part~2, consists of a supercritical opposite-role pair of the class studied in \cite{AtIndep} plus a common favorable state, and its rate is proved with the variables, variance bound and splitting of \cite{AtIndep}, where the same rate is proved with two states; what is added is that the rate survives the common favorable state, through the banking argument, and, in part~1, the bound of 12 labels with two states. In the original text the two parts of Theorem~\ref{thm:states} and the ring result were proved only at the level of a sketch, the constants of the ring bound were not written down, and the ring result was stated for general rings with ``a computable bound''; in this version both parts of Theorem~\ref{thm:states} are proved in full, with explicit constants or a statement of what they depend on, the ring result is proved for acyclic graphs and for one-sided effects (Theorem~\ref{thm:ring}), and the general ring statement is Claim~\ref{cl:ring}. Quoted and not proved here: the existence of supergradients of concave functions \cite[Theorem~23.4]{Rockafellar}, Carath\'eodory's theorem, and the results of the works discussed under related work. Every proof of the original text was checked again, step by step, in a separate AI-assisted check. It found no false theorem. It found that the abstract claimed Theorem~\ref{thm:recode} for every information structure (the proof needs standard Borel types and integrable payoffs), that the ring result was stated for arbitrarily many players with a computable bound although the bound depends on the number of players and its constants were not written down, that the first-order conditions of the ring argument were not derived, and several points of wording, all corrected here. It reran the constructions in exact arithmetic: the recoding of Section~\ref{sec:recode} on truncated electronic-mail chains with 12 and 20 messages, where the terminal sets were preserved under the coupling for every truncation threshold from \(10^{-6}\) to \(1/5\), with 21 labels of a player reduced to 4 and eliminations accelerated; the construction of Section~\ref{sec:nonuniform} for \(L=2,3,4,6,9\), where the least equilibrium from all-low equalled the target and the ICR sets were the target singletons; the designs of Section~\ref{sec:states-upper} for \(N=3\) to \(48\), with error times \(N^2\) converging to about \(0.077\); ring charts with three and four players; and a finite-difference check of the gap equation of Section~\ref{sec:rings}, which agreed to \(4.3\times10^{-6}\). A separate check of the programs found that three printed lines of the first program said more than it checks (the labels for \(L=30\) and \(100\), where no iteration is run; the optimality of the bin loss, of which only equal bins are checked; and the growth factor of the three-state chart, which is entered, not derived); these lines are corrected. It also found that in the construction of Section~\ref{sec:nonuniform} some labels adopt before their planned dates, and the text now says ``no later than''. The full proofs of Theorem~\ref{thm:states} and of Theorem~\ref{thm:ring} written for this version were checked by the three new programs listed below on rational instances, with the least equilibrium computed from all-low in exact arithmetic; no instance contradicted the text. The release text, including the full proofs of Lemmas~\ref{lem:charts} and~\ref{lem:moment}, of both parts of Theorem~\ref{thm:states} and of Theorem~\ref{thm:ring} written for it, was then checked again line by line in a final independent check, which recomputed every constant and found no mathematical error; in exact arithmetic it tested Theorem~\ref{thm:states}, part~1, on three further two-state games whose serialized charts have 58 to 80 batches, Theorem~\ref{thm:ring} on rings of four and five players with each kind of one-sided effect and on an acyclic network with three states, and it searched nine two-sided three-player rings for a counterexample to Claim~\ref{cl:ring} without finding one. The programs of that check are not included. A literature check read Gossner and Veiel \cite{GV} in full and the working paper and supplement of Morris, Oyama and Takahashi \cite{MOT} (Sections~5.5 and~6.5, Supplemental Appendices~B.1 and~B.2.1 to~B.2.5), checked the entries of Dekel, Fudenberg and Morris, Ely and Peski, Gossner and Veiel and Morris, Oyama and Takahashi against their sources, read the abstracts of Tang \cite{Tang} and of Halac, Lipnowski and Rappoport \cite{HLR}, and compared the results with the public texts \cite{AtFinite,AtIndep,AtRate,AtCapacity,AtSeed} and with the companion \cite{AtLimits}. A keyword search of arXiv, the web and GitHub on 12 December 2026 (UTC) found no earlier exact finite recoding of terminal ICR sets, no earlier failure of finite recoding for partially correlated rationalizability, and, apart from our own texts, no earlier bounds on alphabets of conditionally independent signals on networks.
+
+\textbf{Limits:} Theorem~\ref{thm:recode} needs standard Borel types and integrable payoffs and preserves terminal sets, not the number of elimination steps. Sections~\ref{sec:states} and~\ref{sec:rings} have binary actions; Theorem~\ref{thm:states}, part~1, is for two players and two states, its bound of 12 labels is not shown to be tight, and part~2 concerns one fixed game and target, with constants that are explicit except for the Lipschitz constant \(\mathcal L\) and \(\epsilon_0\), and far from sharp; no value of \(\mathcal L\) is computed in the text. Theorem~\ref{thm:ring}(b) covers only rings with one-sided predecessor effects; for general rings Claim~\ref{cl:ring} is not proved and no explicit bound is known. The lower bounds of Theorems~\ref{thm:nonuniform}, \ref{thm:partial} and~\ref{thm:states}, part~2, and Theorem~\ref{thm:recode} in general rest on the proofs alone. Of the published programs, \texttt{check\_constructions.py} comes with the original text: it iterates best responses only for \(L\le8\), checks equal bins only, enters the growth factor of the three-state chart, and checks its two scalar inequalities on grids. \texttt{check\_two\_state\_compiler.py} finds its compact charts with a floating-point search before checking them exactly, uses four games, and in two of them the starting chart has only four and two batches. \texttt{check\_three\_state\_rate.py} shows the order \(N^{-2}\) of the error on six values of \(N\) without proving it. \texttt{check\_independent.py} computes its splitting table in floating point. The recoding runs, the ring charts and the finite-difference check described above were made with separate programs that are not included. The entries for Pearce, Van Zandt and Vives, Mathevet, Perego and Taneva and Rockafellar were not checked against their sources and are given without a DOI. The checks share the limits of AI-assisted checking, and the results have not yet been peer reviewed.
+
+{\sloppy\textbf{Programs and saved outputs:} The five programs are written in Python~3 and are at \url{https://github.com/tatashbar/finite-private-signals-rationalizability-alphabet-bounds}, in the folder \texttt{code}. They use only the standard library and exact rational arithmetic, except where stated, and each runs on its own. \texttt{check\_constructions.py} (about a second) is the program of the original text, renamed, with three printed lines corrected; its checks are those described in Section~\ref{sec:scope}. \texttt{check\_independent.py} (about 3 seconds) runs the set-valued ICR iteration and the least equilibrium of the construction of Section~\ref{sec:nonuniform} for \(L=2\) to \(10\), recomputes the three-state checkpoints and derives the growth factor 8 from the eigenvector, prints a floating-point table of the splitting error, and checks the example of Section~\ref{sec:partial} at rational points, with a grid search over two- and three-bin partitions. \texttt{check\_two\_state\_compiler.py} (about 30 seconds) builds, for four rational two-state games, an experiment with 19 to 38 labels per player, follows Steps~1 to~6 of the proof of Theorem~\ref{thm:states}, part~1, and checks exactly that the resulting experiment, with at most 5 labels per player, implements the same outcome. \texttt{check\_three\_state\_rate.py} (about 10 seconds) checks the constants and identities of Section~\ref{sec:states-lower} exactly and builds the designs of Section~\ref{sec:states-upper} for \(N=3\) to \(96\), with the least equilibrium computed exactly. \texttt{check\_rings\_one\_sided.py} (about 2 seconds) carries out both cases of Theorem~\ref{thm:ring}(b) on rings of three to six players with 21 labels per player, and~(a) on chains of three and five players with 13 labels per player, and checks the compacted experiments exactly. The file \texttt{code/README.md} gives the command of each program and what it does not check; the saved outputs are in \texttt{code/outputs}. The proofs establish the results; the programs check finite instances.\par}
+
+\begin{thebibliography}{20}
+\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{AtRate} Atashbar, T. (2026). How Many Private Messages Does Coordination Require? A Sharp Rate for Implementation in the Smallest Equilibrium. Zenodo. \href{https://doi.org/10.5281/zenodo.25105024}{doi:10.5281/zenodo.25105024}.
+\bibitem{AtLimits} Atashbar, T. (2026). Private Information and the Limits of Coordination: Exact Implementation, Hidden Correlation, and Computation. Zenodo. \href{https://doi.org/10.5281/zenodo.25109693}{doi:10.5281/zenodo.25109693}.
+\bibitem{AtCapacity} Atashbar, T. (2026). The Value of Private Message Capacity: Algebraic Criteria and a Hierarchy of Rates. Zenodo. \href{https://doi.org/10.5281/zenodo.25105799}{doi:10.5281/zenodo.25105799}.
+\bibitem{AtSeed} Atashbar, T. (2026). When Does a Finite Seed Suffice? Statewise Constraints in Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25108768}{doi:10.5281/zenodo.25108768}.
+\bibitem{AtFinite} Atashbar, T. (2026). When Do Finitely Many Private Messages Suffice? Exact Implementation and Bounded Approximation in Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25105734}{doi:10.5281/zenodo.25105734}.
+\bibitem{AtIndep} Atashbar, T. (2026). When Independent Signals Cannot Reach the Limit. Zenodo. \href{https://doi.org/10.5281/zenodo.25108505}{doi:10.5281/zenodo.25108505}.
+\bibitem{DFM} Dekel, E., D. Fudenberg, and S. Morris (2007). Interim Correlated Rationalizability. \emph{Theoretical Economics} 2(1), 15--40. \href{https://www.econtheory.org/ojs/index.php/te/article/viewArticle/20070015}{Journal page}.
+\bibitem{EP} Ely, J. C., and M. Peski (2006). Hierarchies of Belief and Interim Rationalizability. \emph{Theoretical Economics} 1(1), 19--65. \href{https://econtheory.org/ojs/index.php/te/article/viewArticle/20060019}{Journal page}.
+\bibitem{GV} Gossner, O., and R. Veiel (2026). Direct Representations for Interim Correlated Rationalizability. \href{https://arxiv.org/abs/2607.21851v2}{arXiv:2607.21851v2}.
+\bibitem{HLR} Halac, M., E. Lipnowski, and D. Rappoport (2021). Rank Uncertainty in Organizations. \emph{American Economic Review} 111(3), 757--786. \href{https://doi.org/10.1257/aer.20200555}{doi:10.1257/aer.20200555}.
+\bibitem{MPT} Mathevet, L., J. Perego, and I. Taneva (2020). On Information Design in Games. \emph{Journal of Political Economy} 128(4), 1370--1404.
+\bibitem{MOT} Morris, S., D. Oyama, and S. Takahashi (2024). Implementation via Information Design in Binary-Action Supermodular Games. \emph{Econometrica} 92(3), 775--813, and its Supplemental Material. \href{https://doi.org/10.3982/ECTA19149}{doi:10.3982/ECTA19149}.
+\bibitem{Pearce} Pearce, D. G. (1984). Rationalizable Strategic Behavior and the Problem of Perfection. \emph{Econometrica} 52(4), 1029--1050.
+\bibitem{Rockafellar} Rockafellar, R. T. (1970). \emph{Convex Analysis}. Princeton University Press.
+\bibitem{Tang} Tang, Q. (2015). Interim Partially Correlated Rationalizability. \emph{Games and Economic Behavior} 91, 36--44. \href{https://doi.org/10.1016/j.geb.2015.03.012}{doi:10.1016/j.geb.2015.03.012}.
+\bibitem{VZV} Van Zandt, T., and X. Vives (2007). Monotone Equilibria in Bayesian Games of Strategic Complementarities. \emph{Journal of Economic Theory} 134, 339--360.
+\end{thebibliography}
+\end{document}
